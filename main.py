@@ -106,15 +106,28 @@ class Gradebook:
 
 def validate_float(prompt: str, min_val: float = 0.0, max_val: float = 100.0) -> float:
     """Meminta input angka float yang valid dalam rentang tertentu."""
-    # TODO: Gunakan while loop dan try/except ValueError
-    # TODO: Pastikan input berada di antara min_val dan max_val (gunakan if)
-    pass
+    while True:
+        try:
+            value = float(input(prompt))
+
+            if min_val <= value <= max_val:
+                return value
+            else:
+                print("Nilai harus antara", min_val, "dan", max_val)
+
+        except ValueError:
+            print("Input harus berupa angka!")
 
 
 def validate_non_empty(prompt: str) -> str:
     """Meminta input teks yang tidak boleh kosong."""
-    # TODO: Gunakan while loop untuk memastikan teks setelah .strip() tidak kosong
-    pass
+    while True:
+        text = input(prompt).strip()
+
+        if text:
+            return text
+        else:
+            print("Input tidak boleh kosong!")
 
 
 def calculate_class_average(gradebook: Gradebook) -> float:
