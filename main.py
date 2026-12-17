@@ -5,30 +5,40 @@ Case Study 2 - Computational Thinking 05 (2026)
 TODO: Lengkapi deskripsi singkat aplikasi dan nama anggota kelompok di README.md
 """
 
-
-# ==========================================
-# 1. CLASSES (OOP) - Minimal 2 class yang berinteraksi
-#    Suggested classes: Student, Course, Gradebook
-# ==========================================
-
 class Course:
     """Representasi mata kuliah dengan nilai numerik dan bobot SKS."""
 
     def __init__(self, code: str, name: str, score: float, credits: int = 3):
         """Inisialisasi objek mata kuliah."""
         # TODO: Simpan atribut code, name, score, dan credits
-        pass
+        self.code = code
+        self.name = name
+        self.score = score
+        self.credits = credits
 
     def get_letter_grade(self) -> str:
         """Mengonversi nilai angka ke nilai huruf menggunakan if/elif/else."""
         # TODO: Gunakan if/elif/else untuk menentukan grade (A, A-, B+, B, ..., E)
         # Contoh: if self.score >= 85: return "A"
-        pass
+        if self.score >= 85:
+            return "A"
+        elif self.score >= 80:
+            return "A-"
+        elif self.score >= 75:
+            return "B+"
+        elif self.score >= 70:
+            return "B"
+        elif self.score >= 65:
+            return "C+"
+        elif self.score >= 60:
+            return "C"
+        else:
+            return "E"
 
     def get_info_tuple(self) -> tuple:
         """Mengembalikan data tetap mata kuliah dalam bentuk tuple."""
         # TODO: Return tuple berisi (code, name, score, letter_grade)
-        pass
+        return (self.code, self.name, self.score, self.get_letter_grade())
 
 
 class Student:
@@ -37,18 +47,23 @@ class Student:
     def __init__(self, student_id: str, name: str):
         """Inisialisasi objek mahasiswa."""
         # TODO: Simpan atribut student_id, name, dan list kosong self.courses = []
-        pass
+        self.student_id = student_id
+        self.name = name
+        self.courses = []
 
     def add_course(self, course: Course) -> None:
         """Menambahkan objek Course ke dalam daftar mata kuliah mahasiswa."""
         # TODO: Tambahkan objek course ke self.courses
-        pass
+        self.courses.append(course)
 
     def calculate_average(self) -> float:
         """Menghitung rata-rata nilai dari seluruh mata kuliah mahasiswa."""
         # TODO: Gunakan for loop untuk menjumlahkan skor dari self.courses
         # TODO: Tangani kondisi jika list self.courses masih kosong (hindari ZeroDivisionError)
-        pass
+        if not self.courses:
+            return 0.0
+        total_score = sum(course.score for course in self.courses)
+        return total_score / len(self.courses)
 
     def get_summary(self) -> tuple:
         """Mengembalikan ringkasan data mahasiswa dalam bentuk tuple."""
