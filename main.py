@@ -77,13 +77,16 @@ class Gradebook:
     def __init__(self):
         """Inisialisasi gradebook dengan dictionary keyed by student_id."""
         # TODO: Buat dictionary kosong self.students = {}
-        pass
+        self.students = {}
 
     def add_student(self, student: Student) -> bool:
         """Menambahkan mahasiswa baru ke gradebook."""
         # TODO: Cek apakah student.student_id sudah ada di self.students
         # TODO: Jika belum ada, masukkan dan return True; jika sudah ada, return False
-        pass
+        if student.student_id not in self.students:
+            self.students[student.student_id] = student
+            return True
+        return False
 
     def get_student(self, student_id: str) -> Student | None:
         """Mencari objek mahasiswa berdasarkan ID."""
