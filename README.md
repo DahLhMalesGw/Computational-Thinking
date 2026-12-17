@@ -2,8 +2,8 @@
 
 ## Team Members
 
-- **Muhammad Rafka Adiwiguna** 
-- **Michael Arvel Kristian Susilo**
+- **Muhammad Rafka Adiwiguna** - 2606779470
+- **Michael Arvel Kristian Susilo** - 2606897753
 - **Nathan Thifaly Abdurrahman** - 2606897816
 
 ## Features
