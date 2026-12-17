@@ -62,8 +62,10 @@ class Student:
         # TODO: Tangani kondisi jika list self.courses masih kosong (hindari ZeroDivisionError)
         if not self.courses:
             return 0.0
-        total_score = sum(course.score for course in self.courses)
-        return total_score / len(self.courses)
+        total = 0.0
+        for course in self.courses:
+            total += course.score
+        return total / len(self.courses)
 
     def get_summary(self) -> tuple:
         """Mengembalikan ringkasan data mahasiswa dalam bentuk tuple."""
@@ -75,13 +77,10 @@ class Gradebook:
 
     def __init__(self):
         """Inisialisasi gradebook dengan dictionary keyed by student_id."""
-        # TODO: Buat dictionary kosong self.students = {}
-        self.students = {}
+        self.students: dict[str, Student] = {}
+
 
     def add_student(self, student: Student) -> bool:
-        """Menambahkan mahasiswa baru ke gradebook."""
-        # TODO: Cek apakah student.student_id sudah ada di self.students
-        # TODO: Jika belum ada, masukkan dan return True; jika sudah ada, return False
         if student.student_id not in self.students:
             self.students[student.student_id] = student
             return True
@@ -118,6 +117,18 @@ def validate_float(prompt: str, min_val: float = 0.0, max_val: float = 100.0) ->
         except ValueError:
             print("Input harus berupa angka!")
 
+def validate_int(prompt: str, min_val: int = 1, max_val: int = 10) -> int:
+    """Meminta input bilangan bulat (integer) yang valid dalam rentang tertentu."""
+    while True:
+        try:
+            value = int(input(prompt).strip())
+            if min_val <= value <= max_val:
+                return value
+            print(f"Nilai harus berupa bilangan bulat antara {min_val} dan {max_val}.")
+        except ValueError:
+
+
+            print("Input harus berupa bilangan bulat!")
 
 def validate_non_empty(prompt: str) -> str:
     """Meminta input teks yang tidak boleh kosong."""
@@ -131,10 +142,18 @@ def validate_non_empty(prompt: str) -> str:
 
 
 def calculate_class_average(gradebook: Gradebook) -> float:
-    """Menghitung rata-rata nilai keseluruhan kelas."""
-    # TODO: Gunakan for loop untuk mengiterasi seluruh mahasiswa di gradebook
-    # TODO: Tangani kondisi jika gradebook belum memiliki data
-    pass
+    """Menghitung rata-rata nilai keseluruhan kelas dari mahasiswa yang punya nilai."""
+    if not gradebook.students:
+        return 0.0
+    total = 0.0
+    graded_students = 0
+    for student in gradebook.students.values():
+        if student.courses:
+            total += student.calculate_average()
+            graded_students += 1
+    if graded_students == 0:
+        return 0.0
+    return total / graded_students
 
 
 def display_menu() -> None:
@@ -162,7 +181,7 @@ def main() -> None:
         choice = input("Pilih menu (0-5): ").strip()
 
         # Wajib menggunakan match/case (Python 3.10+)
-    match choice:
+        match choice:
             case "1":
                 student_id = validate_non_empty("Masukkan ID Mahasiswa: ")
                 name = validate_non_empty("Masukkan Nama Mahasiswa: ")
