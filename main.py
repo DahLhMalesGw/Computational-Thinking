@@ -67,8 +67,7 @@ class Student:
 
     def get_summary(self) -> tuple:
         """Mengembalikan ringkasan data mahasiswa dalam bentuk tuple."""
-        # TODO: Return (self.student_id, self.name, self.calculate_average())
-        pass
+        return (self.student_id, self.name, self.calculate_average())
 
 
 class Gradebook:
@@ -90,14 +89,15 @@ class Gradebook:
 
     def get_student(self, student_id: str) -> Student | None:
         """Mencari objek mahasiswa berdasarkan ID."""
-        # TODO: Kembalikan objek Student jika ditemukan, atau None jika tidak
-        pass
+        return self.students.get(student_id)
 
     def get_ranked_students(self) -> list:
         """Mengembalikan daftar mahasiswa yang sudah diurutkan dari nilai tertinggi."""
-        # TODO: Gunakan sorted() dengan key rata-rata nilai (descending)
-        # Return list of Student atau list of tuple
-        pass
+        return sorted(
+        self.students.values(),
+        key=lambda student: student.calculate_average(),
+        reverse=True
+    )
 
 
 # ==========================================
