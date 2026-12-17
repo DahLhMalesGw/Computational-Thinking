@@ -12,3 +12,5 @@
 - **View Student Profile and Grades ('3'):** Display a student's courses, letter grades from ('A' down to 'E'), and average score in a formatted table.
 - **View Student Rankings ('4'):** Rank students from highest to lowest average score in a formatted table.
 - **Class Average ('5'):** Calculate the overall average across students with recorded courses.
+
+- Repo Link: https://github.com/DahLhMalesGw/Computational-Thinking.git
