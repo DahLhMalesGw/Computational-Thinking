@@ -11,3 +11,5 @@
   - resuming and completing the existing skeleton code, particularly the Student and Gradebook class method
   - developing the input validation and class average calculation functions
 - **Nathan Thifaly Abdurrahman** - 2606897816
+  - completing Course methods (get_letter_grade and get_info_tuple) and main() menu/table logic (match/case and output formatting)
+  - fixing indentation and syncing/updating code and documentation in Git
