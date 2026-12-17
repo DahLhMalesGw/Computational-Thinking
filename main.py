@@ -162,32 +162,62 @@ def main() -> None:
         choice = input("Pilih menu (0-5): ").strip()
 
         # Wajib menggunakan match/case (Python 3.10+)
-        match choice:
+    match choice:
             case "1":
-                # TODO: Minta ID dan Nama menggunakan validate_non_empty()
-                # TODO: Buat objek Student dan masukkan ke gradebook
-                # TODO: Berikan pesan sukses atau gagal (jika ID duplikat)
-                pass
+                student_id = validate_non_empty("Masukkan ID Mahasiswa: ")
+                name = validate_non_empty("Masukkan Nama Mahasiswa: ")
+                student = Student(student_id, name)
+                if gradebook.add_student(student):
+                    print(f"Mahasiswa '{name}' ({student_id}) berhasil ditambahkan.")
+                else:
+                    print(f"Gagal: Mahasiswa dengan ID '{student_id}' sudah terdaftar.")
 
             case "2":
-                # TODO: Minta student_id dan cari di gradebook
-                # TODO: Jika ditemukan, minta kode matkul, nama matkul, skor (validate_float), dan SKS
-                # TODO: Buat objek Course dan panggil student.add_course()
-                pass
+                student_id = validate_non_empty("Masukkan ID Mahasiswa: ")
+                student = gradebook.get_student(student_id)
+                if student is None:
+                    print(f"Mahasiswa dengan ID '{student_id}' tidak ditemukan.")
+                else:
+                    code = validate_non_empty("Masukkan Kode Mata Kuliah: ")
+                    name = validate_non_empty("Masukkan Nama Mata Kuliah: ")
+                    score = validate_float("Masukkan Nilai (0-100): ", 0.0, 100.0)
+                    credits = int(validate_float("Masukkan Jumlah SKS: ", 1.0, 10.0))
+                    course = Course(code, name, score, credits)
+                    student.add_course(course)
+                    print(f"Nilai mata kuliah '{name}' berhasil ditambahkan untuk {student.name}.")
 
             case "3":
-                # TODO: Minta student_id dan tampilkan tabel nilai menggunakan for loop
-                # TODO: Gunakan format kolom yang rapi (contoh: f"{code:<10} {name:<25} ...")
-                pass
+                student_id = validate_non_empty("Masukkan ID Mahasiswa: ")
+                student = gradebook.get_student(student_id)
+                if student is None:
+                    print(f"Mahasiswa dengan ID '{student_id}' tidak ditemukan.")
+                else:
+                    print(f"\nID: {student.student_id} | Nama: {student.name}")
+                    if not student.courses:
+                        print("Belum ada mata kuliah yang tercatat.")
+                    else:
+                        print(f"{'Kode':<10} {'Mata Kuliah':<25} {'SKS':<5} {'Nilai':<8} {'Grade':<6}")
+                        print("-" * 60)
+                        for course in student.courses:
+                            code, name, score, grade = course.get_info_tuple()
+                            print(f"{code:<10} {name:<25} {course.credits:<5} {score:<8.2f} {grade:<6}")
+                        print("-" * 60)
+                        print(f"Rata-rata: {student.calculate_average():.2f}")
 
             case "4":
-                # TODO: Panggil gradebook.get_ranked_students()
-                # TODO: Tampilkan peringkat mahasiswa dalam format tabel dengan for loop
-                pass
+                ranked = gradebook.get_ranked_students()
+                if not ranked:
+                    print("Belum ada data mahasiswa di gradebook.")
+                else:
+                    print(f"\n{'Rank':<6} {'ID':<12} {'Nama':<25} {'Rata-rata':<10}")
+                    print("-" * 56)
+                    for idx, student in enumerate(ranked, start=1):
+                        sid, sname, avg = student.get_summary()
+                        print(f"{idx:<6} {sid:<12} {sname:<25} {avg:<10.2f}")
 
             case "5":
-                # TODO: Panggil calculate_class_average(gradebook) dan tampilkan hasilnya
-                pass
+                class_avg = calculate_class_average(gradebook)
+                print(f"Rata-rata nilai keseluruhan kelas: {class_avg:.2f}")
 
             case "0":
                 print("Keluar dari program. Sampai jumpa!")
